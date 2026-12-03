@@ -605,5 +605,63 @@
       "Can anyone recommend travel health insurance?",
       "Does anyone know of an insurance provider that allows you to buy travel insurance while already abroad?"
     ]
+  },
+  {
+    "query": "Toam",
+    "group": "answer-only",
+    "category": null,
+    "expected": [
+      "Can anyone recommend a good handyman in Tel Aviv?"
+    ]
+  },
+  {
+    "query": "Sefi handyman",
+    "group": "answer-only",
+    "category": null,
+    "expected": [
+      "Can anyone recommend a good handyman in Tel Aviv?"
+    ]
+  },
+  {
+    "query": "Vishal",
+    "group": "answer-only",
+    "category": null,
+    "expected": [
+      "Can anyone recommend a reliable cleaner in Tel Aviv?"
+    ]
+  },
+  {
+    "query": "Sunny cleaner",
+    "group": "answer-only",
+    "category": null,
+    "expected": [
+      "Can anyone recommend a reliable cleaner in Tel Aviv?"
+    ]
+  },
+  {
+    "query": "Getcleaner",
+    "group": "answer-only",
+    "category": null,
+    "expected": [
+      "Can anyone recommend a reliable cleaner in Tel Aviv?"
+    ]
+  },
+  {
+    "query": "dog walker",
+    "group": "paraphrase",
+    "category": null,
+    "expected": [
+      "Can anyone recommend a dog walker in Tel Aviv?",
+      "Does anyone know of doggie daycares or dog trainers in Tel Aviv?"
+    ]
+  },
+  {
+    "query": "someone to walk my dog",
+    "group": "paraphrase",
+    "category": null,
+    "expected": [
+      "Can anyone recommend a dog walker in Tel Aviv?",
+      "Does anyone know of doggie daycares or dog trainers in Tel Aviv?"
+    ]
   }
 ]
