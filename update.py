@@ -163,20 +163,48 @@ def phone_digits(phone: str | None) -> str | None:
     return re.sub(r"\D", "", phone) if phone else None
 
 
+# A Gotcha profile URL in a message names the pro by worker ID, whatever name is used.
+GOTCHA_PROFILE_RE = re.compile(r"gotchaconnectapp\.com/worker/(\d+)")
+
+
+def is_listing(e: dict) -> bool:
+    """A pro added from Gotcha that nobody in the group has recommended yet (count 0)."""
+    return e.get("count", 1) == 0
+
+
+def name_forms(name: str) -> set[str]:
+    """'יהונתן אלקובי (Yonatan Elkobi)' -> the whole name and each half, lowercased."""
+    halves = re.fullmatch(r"(.*?)\s*\((.*)\)", name.strip())
+    return {n.strip().lower() for n in [name, *(halves.groups() if halves else [])] if n.strip()}
+
+
+def same_pro(e: dict, a: Answer) -> bool:
+    a_phone = phone_digits(a.phone)
+    if a_phone and phone_digits(e.get("phone")) == a_phone:
+        return True
+    profile = GOTCHA_PROFILE_RE.search(e.get("link") or "")
+    if profile and set(GOTCHA_PROFILE_RE.findall(a.text)) == {profile.group(1)}:
+        return True
+    if not (a.name and e.get("name")):
+        return False
+    if is_listing(e):
+        # Listings have no phone and a "Hebrew (English)" name: the group may use either half.
+        return bool(name_forms(a.name) & name_forms(e["name"]))
+    return e["name"].strip().lower() == a.name.strip().lower()
+
+
 def merge_answers(existing_answers: list[dict], new_answers: list[Answer]) -> tuple[int, int]:
     added = increased = 0
     for a in new_answers:
-        a_phone = phone_digits(a.phone)
-        a_name = a.name.strip().lower() if a.name else None
-        match = next(
-            (e for e in existing_answers
-             if (a_phone and phone_digits(e.get("phone")) == a_phone)
-             or (a_name and e.get("name") and e["name"].strip().lower() == a_name)),
-            None,
-        )
-        if match:
+        match = next((e for e in existing_answers if same_pro(e, a)), None)
+        if match and is_listing(match):
+            # The group now recommends a listed pro: its own words and phone replace the
+            # "Listed on Gotcha:" text, so it becomes an ordinary answer. Name and link stay.
+            match.update(text=a.text, phone=a.phone or match.get("phone"), count=1, date=a.date)
+            increased += 1
+        elif match:
             match["count"] = match.get("count", 1) + 1
-            match["date"] = max(match["date"], a.date)
+            match["date"] = max(match.get("date") or "", a.date)
             increased += 1
         else:
             existing_answers.append(

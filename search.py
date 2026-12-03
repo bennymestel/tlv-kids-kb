@@ -2,8 +2,9 @@
 
 Two searches run on every query and their rankings are combined:
   - embeddings (Chroma) over the question only: good at meaning/paraphrases
-  - BM25 over character trigrams of the question + answers: good at exact names
-    and transliterated Hebrew with spelling variants (moked/mokad, mosach/musach)
+  - BM25 over character trigrams of the question + the group's answers (not Gotcha
+    listings): good at exact names and transliterated Hebrew with spelling variants
+    (moked/mokad, mosach/musach)
 """
 import json
 import re
@@ -66,6 +67,16 @@ def word_coverage(index: Index, word: str) -> float:
     return max(len(grams & other) for other in index.vocab) / len(grams)
 
 
+def answer_terms(a: dict) -> str:
+    """What an answer adds to keyword search: its text and name. A listing (count 0: a pro
+    added from Gotcha that nobody in the group has recommended) adds nothing. Even listing
+    names alone made a question's text longer, and BM25 scores longer texts lower: some of
+    the group's own answers dropped out of a search for their name."""
+    if a.get("count", 1) == 0:
+        return ""
+    return " ".join(filter(None, [a["text"], a.get("name")]))
+
+
 def question_embeddings(questions: list[str], ef) -> np.ndarray:
     if EMBEDDINGS_PATH.exists():
         saved = np.load(EMBEDDINGS_PATH)
@@ -84,12 +95,7 @@ def load():
     collection = client.create_collection("qa_pairs", embedding_function=ef)
 
     bm25 = None
-    texts = [
-        qa["question"] + " " + " ".join(
-            " ".join(filter(None, [a["text"], a.get("name")])) for a in qa["answers"]
-        )
-        for qa in qas
-    ]
+    texts = [qa["question"] + " " + " ".join(answer_terms(a) for a in qa["answers"]) for qa in qas]
     if qas:
         questions = [qa["question"] for qa in qas]
         collection.add(
