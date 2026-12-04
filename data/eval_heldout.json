@@ -175,7 +175,7 @@
     "category": null,
     "expected": [
       "Can anyone recommend an emergency locksmith in Tel Aviv?",
-      "Can anyone recommend a reliable locksmith, preferably near Dizengoff and Nordau?",
+      "Can anyone recommend a locksmith?",
       "Does anyone have a contact or emergency service to open or break down a door when someone is locked in a bathroom?"
     ]
   },
@@ -314,7 +314,7 @@
     "group": "paraphrase",
     "category": null,
     "expected": [
-      "Can anyone suggest a travel clinic in Tel Aviv for pre-travel vaccines?"
+      "Where can I consult about and receive required travel vaccines?"
     ]
   },
   {
@@ -341,7 +341,7 @@
     "category": null,
     "expected": [
       "Can anyone recommend an emergency locksmith in Tel Aviv?",
-      "Can anyone recommend a reliable locksmith, preferably near Dizengoff and Nordau?"
+      "Can anyone recommend a locksmith?"
     ]
   },
   {
