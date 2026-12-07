@@ -5,7 +5,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from search import load, search, trigrams
+from search import load, search
 from sheet_log import log_feedback, log_rating, log_search
 
 st.set_page_config(page_title="TLV Kids KB", page_icon="assets/icon.jpg")
@@ -25,31 +25,6 @@ def get_data():
 def get_topics():
     path = Path("data/topics.json")
     return json.loads(path.read_text()) if path.exists() else []
-
-
-def names_topic(query, topic):
-    words = [set(trigrams(w)) for w in topic["question"].split()]
-    return any(
-        len(q & w) >= 0.6 * len(q)
-        for q in (set(trigrams(w)) for w in query.split() if len(w) >= 3) for w in words
-    )
-
-
-def as_topics(results, query):
-    """Show each question's topic in its place, once, noting which of its questions matched,
-    unless the query names the topic itself."""
-    shown = {}
-    for qa in results:
-        topic = topic_of.get(qa["question"])
-        if topic is None:
-            shown.setdefault(qa["question"], qa)
-        else:
-            entry = shown.setdefault(topic["question"], {**topic, "matched": set()})
-            entry["matched"].add(topic["asked"].index(qa["question"]))
-    for entry in shown.values():
-        if entry.get("matched") and names_topic(query, entry):
-            entry["matched"] = None
-    return list(shown.values())
 
 
 # Only Gotcha profile URLs are shown, so a bad "link" value can't inject markdown.
@@ -152,16 +127,8 @@ def show_qa(qa):
     st.markdown(f":{color}-badge[{category_label(qa['category'])}]")
     if len(qa.get("asked", [])) > 1:
         st.caption(f"Everyone recommended across {len(qa['asked'])} questions asked in the group")
-    answers = sorted(qa["answers"], key=lambda a: -a.get("count", 1))
-    matched = qa.get("matched")
-    best = [a for a in answers if matched & set(a["asked_in"])] if matched else answers
-    for a in best:
+    for a in sorted(qa["answers"], key=lambda a: -a.get("count", 1)):
         show_answer(a)
-    rest = [a for a in answers if a not in best]
-    if rest:
-        with st.expander(f"More in {qa['question']} ({len(rest)})"):
-            for a in rest:
-                show_answer(a)
     st.divider()
 
 
@@ -202,7 +169,7 @@ def count(n):
 
 if query.strip():
     # Search always covers every category.
-    results = as_topics(search(index, qas, query, None), query)
+    results = search(index, qas, query, None)
     stripped = query.strip()
     if st.session_state.get("last_logged") != stripped:
         log_search(stripped, results)

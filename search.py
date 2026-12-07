@@ -35,6 +35,8 @@ MIN_KEYWORD_SHARE = 0.6  # or if keyword score is at least this share of the bes
 # Show nothing if no search word appears in the data and no question is close in meaning.
 MIN_WORD_COVERAGE = 0.5
 NO_MATCH_DISTANCE = 0.6
+# A search word counts as found in an entry if this share of its trigrams is in one word there.
+WORD_MATCH = 0.6
 STOPWORDS = set(
     "the and for with any anyone someone somewhere good best who where what how get can "
     "does are you your our their this that from near need looking recommend recommendation "
@@ -47,6 +49,7 @@ class Index:
     collection: chromadb.Collection
     bm25: BM25Okapi | None
     vocab: list[set[str]]  # trigrams of each distinct word in the data
+    entry_words: list[list[set[str]]]  # trigrams of each distinct word in each entry
 
 
 def trigrams(text: str) -> list[str]:
@@ -99,8 +102,20 @@ def load():
             metadatas=[{"category": qa["category"]} for qa in qas],
         )
         bm25 = BM25Okapi([trigrams(text) for text in texts])
-    words = {w for text in texts for w in re.findall(r"\w+", text.lower())}
-    return Index(collection, bm25, [set(trigrams(w)) for w in words]), qas
+    entry_words = [set(re.findall(r"\w+", text.lower())) for text in texts]
+    grams = {w: set(trigrams(w)) for words in entry_words for w in words}
+    return Index(
+        collection, bm25, list(grams.values()), [[grams[w] for w in ws] for ws in entry_words]
+    ), qas
+
+
+def words_found(index: Index, i: int, words: list[str]) -> int:
+    found = 0
+    for word in words:
+        grams = set(trigrams(word))
+        if any(len(grams & other) >= WORD_MATCH * len(grams) for other in index.entry_words[i]):
+            found += 1
+    return found
 
 
 def search(index: Index, qas, query: str, category: str | None = None, k: int = 5):
@@ -146,9 +161,17 @@ def search(index: Index, qas, query: str, category: str | None = None, k: int = 
         for rank, i in enumerate(ranked, start=1):
             fused[i] = fused.get(i, 0.0) + 1 / (RRF_K + rank)
 
-    def strong(i):
-        close = i in distance and distance[i] - best_distance <= MAX_DISTANCE_GAP
-        return close or (best_score > 0 and scores[i] >= MIN_KEYWORD_SHARE * best_score)
+    found = {i: words_found(index, i, words) for i in fused}
+    # When no question is close in meaning, entries containing the words are the better guide.
+    need_words = best_distance > NO_MATCH_DISTANCE and any(found.values())
 
-    best = [i for i in sorted(fused, key=lambda i: -fused[i]) if strong(i)][:k]
+    def strong(i):
+        if need_words and not found[i]:
+            return False
+        close = i in distance and distance[i] - best_distance <= MAX_DISTANCE_GAP
+        keyword = found[i] and scores[i] >= MIN_KEYWORD_SHARE * best_score
+        return close or keyword
+
+    ranked = sorted(fused, key=lambda i: -fused[i])
+    best = [i for i in ranked if strong(i)][:k]
     return [qas[i] for i in best]
