@@ -6,6 +6,9 @@ data/*
 !data/eval_heldout.json
 !data/question_embeddings.npz
 !data/updated.txt
+!data/topics.json
+!data/topics_home.json
+!data/topics_rest.json
 
 .venv/
 __pycache__/

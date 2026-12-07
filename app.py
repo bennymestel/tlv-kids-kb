@@ -1,3 +1,4 @@
+import json
 import re
 from datetime import date
 from pathlib import Path
@@ -18,6 +19,22 @@ if updated.exists():
 @st.cache_resource
 def get_data():
     return load()
+
+
+@st.cache_resource
+def get_topics():
+    path = Path("data/topics.json")
+    return json.loads(path.read_text()) if path.exists() else []
+
+
+def as_topics(results):
+    """Show each question's topic in its place, once."""
+    shown = []
+    for qa in results:
+        qa = topic_of.get(qa["question"], qa)
+        if qa not in shown:
+            shown.append(qa)
+    return shown
 
 
 # Only Gotcha profile URLs are shown, so a bad "link" value can't inject markdown.
@@ -92,6 +109,8 @@ def show_qa(qa):
     st.markdown(f"### {qa['question']}")
     color = CATEGORY_STYLE.get(qa["category"], ("", "gray"))[1]
     st.markdown(f":{color}-badge[{category_label(qa['category'])}]")
+    if len(qa.get("asked", [])) > 1:
+        st.caption(f"Everyone recommended across {len(qa['asked'])} questions asked in the group")
     for a in sorted(qa["answers"], key=lambda a: -a.get("count", 1)):
         parts = []
         if a.get("name"):
@@ -107,12 +126,15 @@ def show_qa(qa):
         meta = []
         if a.get("count", 1) > 1:
             meta.append(f"👍 recommended {a['count']}×")
+        if a.get("tags"):
+            meta.append("for " + ", ".join(a["tags"]))
         if a.get("date"):
             meta.append(f"last mentioned {a['date']}")
         if meta:
             st.caption(" · ".join(meta))
-        if note(a):
-            st.markdown(f"- {note(a)}")
+        notes = [note({**a, "text": text}) for text in a.get("notes") or [a["text"]]]
+        for text in list(dict.fromkeys(filter(None, notes)))[:2]:
+            st.markdown(f"- {text}")
     st.divider()
 
 
@@ -121,6 +143,10 @@ def recommendations(qa):
 
 
 index, qas = get_data()
+topics = get_topics()
+topic_of = {q: t for t in topics for q in t["asked"]}
+# What the site lists: topics, plus the questions not merged into one.
+entries = topics + [qa for qa in qas if qa["question"] not in topic_of]
 categories = sorted({qa["category"] for qa in qas})
 
 
@@ -131,6 +157,7 @@ def on_search():
 
 def on_category():
     st.session_state.query = ""
+    st.session_state.topic = None
 
 
 query = st.text_input(
@@ -148,7 +175,7 @@ def count(n):
 
 if query.strip():
     # Search always covers every category.
-    results = search(index, qas, query, None)
+    results = as_topics(search(index, qas, query, None))
     stripped = query.strip()
     if st.session_state.get("last_logged") != stripped:
         log_search(stripped, results)
@@ -170,16 +197,23 @@ if query.strip():
     for qa in results:
         show_qa(qa)
 elif category:
-    in_category = [qa for qa in qas if qa["category"] == category]
-    count(len(in_category))
-    for qa in sorted(in_category, key=recommendations, reverse=True):
+    in_category = sorted(
+        (qa for qa in entries if qa["category"] == category), key=recommendations, reverse=True
+    )
+    names = [qa["question"] for qa in in_category if "asked" in qa]
+    picked = st.pills("Pick a topic", names, key="topic") if names else None
+    if picked:
+        in_category = [qa for qa in in_category if qa["question"] == picked]
+    else:
+        count(len(in_category))
+    for qa in in_category:
         show_qa(qa)
 else:
     st.markdown(
         "Recommendations shared in the TLV kids group. "
         "Search above or pick a category."
     )
-    for qa in sorted(qas, key=recommendations, reverse=True)[:5]:
+    for qa in sorted(entries, key=recommendations, reverse=True)[:5]:
         show_qa(qa)
 
 with st.form("feedback", clear_on_submit=True):

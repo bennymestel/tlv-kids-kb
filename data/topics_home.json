@@ -1,0 +1,161 @@
+[
+ {
+  "topic": "House cleaners",
+  "questions": {
+   "77": "",
+   "82": "deep clean",
+   "136": "short notice",
+   "112": "windows"
+  }
+ },
+ {
+  "topic": "Couch & rug cleaning",
+  "questions": {
+   "85": ""
+  }
+ },
+ {
+  "topic": "Movers",
+  "questions": {
+   "81": "",
+   "120": "furniture",
+   "102": "small moves",
+   "84": "a few blocks",
+   "92": "last minute",
+   "91": "last minute, Herzliya",
+   "95": "Ra'anana to Tel Aviv",
+   "117": "Jerusalem to Tel Aviv",
+   "138": "Givatayim to Tel Aviv",
+   "96": "fridge",
+   "99": "move + assemble closet",
+   "126": "tall cabinet",
+   "105": "van",
+   "115": "van",
+   "346": "IKEA pickup"
+  }
+ },
+ {
+  "topic": "Handymen",
+  "questions": {
+   "75": "",
+   "76": "TV mounting",
+   "118": "TV mounting, picture frames",
+   "93": "shelves",
+   "107": "drywall",
+   "122": "window shade",
+   "123": "furniture assembly",
+   "139": "IKEA bed",
+   "127": "closet assembly",
+   "124": "closet repair, shoe rack",
+   "129": "door repair",
+   "132": "shower screen",
+   "97": "shower door"
+  }
+ },
+ {
+  "topic": "Carpenters & woodwork",
+  "questions": {
+   "135": "",
+   "477": "cabinet door",
+   "462": "wood cut to size"
+  }
+ },
+ {
+  "topic": "Air conditioning (AC / mazgan)",
+  "questions": {
+   "83": "repair",
+   "121": "urgent repair",
+   "134": "leak",
+   "128": "clog",
+   "89": "installation",
+   "103": "cleaning",
+   "90": "filter cleaning",
+   "119": "central AC filters",
+   "114": "cleaning and repair"
+  }
+ },
+ {
+  "topic": "Appliance repair",
+  "questions": {
+   "78": "washing machine",
+   "466": "washing machine",
+   "80": "washing machine install",
+   "100": "dryer",
+   "111": "fridge",
+   "116": "freezer",
+   "131": "oven",
+   "480": "stove",
+   "87": "vacuum cleaner"
+  }
+ },
+ {
+  "topic": "Plumbers",
+  "questions": {
+   "104": "",
+   "479": "water heater (dud)",
+   "482": "Tami 4 water filter"
+  }
+ },
+ {
+  "topic": "Electricians",
+  "questions": {
+   "94": ""
+  }
+ },
+ {
+  "topic": "Exterminators & pest control",
+  "questions": {
+   "74": "",
+   "137": "cockroaches",
+   "106": "fruit flies",
+   "125": "maggots"
+  }
+ },
+ {
+  "topic": "Painters",
+  "questions": {
+   "79": "",
+   "88": "under 3,500 NIS"
+  }
+ },
+ {
+  "topic": "Mold removal",
+  "questions": {
+   "130": ""
+  }
+ },
+ {
+  "topic": "Locksmiths & key copying",
+  "questions": {
+   "481": "",
+   "113": "emergency",
+   "109": "locked in a room",
+   "101": "bike lock",
+   "86": "key copying",
+   "457": "keys that need a card"
+  }
+ },
+ {
+  "topic": "Cooking gas",
+  "questions": {
+   "108": "gas tank refills",
+   "133": "gas technician"
+  }
+ },
+ {
+  "topic": "TV & computer repair",
+  "questions": {
+   "98": "TV",
+   "478": "laptop",
+   "175": "old MacBook",
+   "198": "Mac",
+   "202": "water-damaged MacBook"
+  }
+ },
+ {
+  "topic": "Glass replacement",
+  "questions": {
+   "110": "cabinet glass"
+  }
+ }
+]

@@ -1,0 +1,817 @@
+[
+ {
+  "topic": "Judaica, prayer books & holiday items",
+  "questions": {
+   "3": "siddur",
+   "17": "mezuzah",
+   "65": "mezuzah",
+   "27": "machzor",
+   "28": "havdalah candle",
+   "35": "kippahs",
+   "38": "tallit",
+   "73": "Jewish books",
+   "48": "meat/milk stickers",
+   "61": "birkat kallah",
+   "71": "Shabbat timer",
+   "489": "menorah oil cups",
+   "453": "lulav & etrog",
+   "454": "pop-up sukkah",
+   "161": "siddur cover engraving",
+   "229": "custom benchers",
+   "385": "ketubah"
+  }
+ },
+ {
+  "topic": "Mattresses & bedding",
+  "questions": {
+   "4": "",
+   "1": "air mattress",
+   "7": "mattress topper",
+   "33": "bed base",
+   "484": "custom bed frame",
+   "58": "duvet & bedding"
+  }
+ },
+ {
+  "topic": "Furniture & home decor",
+  "questions": {
+   "63": "couch",
+   "41": "closets",
+   "26": "kitchen chairs",
+   "16": "folding table & chairs",
+   "43": "folding chairs",
+   "22": "rug",
+   "52": "full-length mirror",
+   "486": "adhesive mirror",
+   "483": "paintings"
+  }
+ },
+ {
+  "topic": "Moving boxes & packing supplies",
+  "questions": {
+   "10": "cardboard boxes",
+   "14": "packing boxes",
+   "37": "moving boxes",
+   "13": "bubble wrap",
+   "24": "large suitcases"
+  }
+ },
+ {
+  "topic": "Party supplies & decorations",
+  "questions": {
+   "62": "",
+   "39": "balloons & banners",
+   "15": "bachelorette",
+   "32": "bachelorette",
+   "47": "party tableware",
+   "34": "cake boxes"
+  }
+ },
+ {
+  "topic": "Home & kitchen goods",
+  "questions": {
+   "5": "glass containers",
+   "9": "Brita",
+   "25": "shower curtains",
+   "45": "foil containers",
+   "56": "crockpot liners",
+   "487": "Ziploc bags",
+   "488": "hot water urn",
+   "42": "hot plate",
+   "49": "shopping cart",
+   "30": "ant traps",
+   "66": "safe",
+   "2": "grill gas tank"
+  }
+ },
+ {
+  "topic": "Clothing & shoes",
+  "questions": {
+   "8": "men's suit",
+   "21": "tuxedo rental",
+   "60": "Shabbat clothes",
+   "452": "linen shirts",
+   "456": "bridesmaid dress",
+   "53": "sneakers"
+  }
+ },
+ {
+  "topic": "Sports & outdoor gear",
+  "questions": {
+   "0": "electric scooter",
+   "11": "goggles",
+   "19": "energy gels",
+   "23": "electrolytes",
+   "64": "basketball",
+   "69": "camping gear",
+   "388": "surfboard repair"
+  }
+ },
+ {
+  "topic": "English bookstores",
+  "questions": {
+   "455": "",
+   "29": "new & second-hand"
+  }
+ },
+ {
+  "topic": "Stationery, crafts & toys",
+  "questions": {
+   "55": "office stationery",
+   "50": "acrylic paint",
+   "44": "magnets",
+   "54": "Hebrew keyboard stickers",
+   "12": "disposable camera",
+   "6": "fidget toys",
+   "485": "squishies"
+  }
+ },
+ {
+  "topic": "Hardware & electronics",
+  "questions": {
+   "67": "HDMI & extension cord",
+   "68": "staple gun",
+   "70": "wood planks",
+   "51": "AirTag batteries",
+   "467": "WD-40"
+  }
+ },
+ {
+  "topic": "Plants",
+  "questions": {
+   "72": ""
+  }
+ },
+ {
+  "topic": "Tailors, alterations & repairs",
+  "questions": {
+   "141": "",
+   "143": "delicate dresses",
+   "158": "suit measurements",
+   "187": "madim",
+   "189": "same-day",
+   "159": "bag zipper",
+   "142": "suitcase wheel",
+   "174": "leather repair"
+  }
+ },
+ {
+  "topic": "Dry cleaners",
+  "questions": {
+   "146": "",
+   "144": "fast",
+   "151": "pick-up & drop-off",
+   "157": "Old North"
+  }
+ },
+ {
+  "topic": "Nail salons",
+  "questions": {
+   "150": "",
+   "164": "walk-ins",
+   "209": "quick appointment",
+   "464": "independent",
+   "195": "Jerusalem",
+   "227": "Jerusalem"
+  }
+ },
+ {
+  "topic": "Haircuts & barbers",
+  "questions": {
+   "222": "",
+   "155": "barber",
+   "205": "barber",
+   "211": "barber",
+   "170": "cheap",
+   "177": "curly hair",
+   "183": "blowout",
+   "210": "salon"
+  }
+ },
+ {
+  "topic": "Facials, brows & beauty",
+  "questions": {
+   "149": "facial",
+   "225": "facial",
+   "140": "eyebrow threading",
+   "194": "eyebrows",
+   "203": "piercing",
+   "476": "spray tan"
+  }
+ },
+ {
+  "topic": "Printing, merch & embroidery",
+  "questions": {
+   "178": "",
+   "474": "",
+   "163": "Old North",
+   "169": "color",
+   "173": "photos",
+   "168": "large-format photos",
+   "152": "large banner",
+   "191": "stickers",
+   "184": "edible paper",
+   "148": "shirt printing",
+   "153": "branded swag",
+   "207": "embroidered kippahs",
+   "213": "name embroidery"
+  }
+ },
+ {
+  "topic": "Passport photos",
+  "questions": {
+   "154": "",
+   "206": "Old North"
+  }
+ },
+ {
+  "topic": "Photographers & videographers",
+  "questions": {
+   "180": "",
+   "188": "corporate event",
+   "216": "headshots",
+   "165": "livestream",
+   "228": "podcast studio"
+  }
+ },
+ {
+  "topic": "Picture framing",
+  "questions": {
+   "215": "",
+   "185": "",
+   "224": "large pieces",
+   "204": "old newspaper"
+  }
+ },
+ {
+  "topic": "Accountants & tax advisors",
+  "questions": {
+   "160": "",
+   "162": "US taxes",
+   "201": "US-Israel tax",
+   "196": "international tax",
+   "220": "US stock options",
+   "226": "UK olim",
+   "167": "osek ptor",
+   "463": "osek murshe",
+   "465": "financial advisor"
+  }
+ },
+ {
+  "topic": "Insurance & pension",
+  "questions": {
+   "145": "travel",
+   "186": "travel, already abroad",
+   "166": "pension",
+   "182": "pension",
+   "181": "car",
+   "473": "dog"
+  }
+ },
+ {
+  "topic": "Lawyers & notaries",
+  "questions": {
+   "190": "rental agreement",
+   "199": "lease termination",
+   "200": "US visas",
+   "212": "labor",
+   "214": "personal injury",
+   "451": "notary",
+   "475": "notary"
+  }
+ },
+ {
+  "topic": "Phone & internet",
+  "questions": {
+   "172": "cellular",
+   "208": "SIM card",
+   "193": "eSIM",
+   "176": "home WiFi",
+   "218": "home WiFi",
+   "197": "Bezeq box return"
+  }
+ },
+ {
+  "topic": "Jewelry & watch repair",
+  "questions": {
+   "219": "necklace",
+   "221": "chain",
+   "179": "watch links"
+  }
+ },
+ {
+  "topic": "Real estate & apartment hunting",
+  "questions": {
+   "147": "real estate agent",
+   "396": "roommates & listings"
+  }
+ },
+ {
+  "topic": "Cafes & spaces to work from",
+  "questions": {
+   "307": "",
+   "278": "",
+   "171": "free coworking",
+   "217": "open at night",
+   "265": "quiet for meetings"
+  }
+ },
+ {
+  "topic": "Graphic design & branding",
+  "questions": {
+   "156": ""
+  }
+ },
+ {
+  "topic": "Package drop-off points",
+  "questions": {
+   "192": ""
+  }
+ },
+ {
+  "topic": "Making aliyah",
+  "questions": {
+   "223": ""
+  }
+ },
+ {
+  "topic": "Kosher restaurants",
+  "questions": {
+   "286": "",
+   "312": "mehadrin",
+   "289": "dairy",
+   "261": "soups",
+   "450": "with a sukkah",
+   "230": "pizza list",
+   "237": "map",
+   "280": "Nordau",
+   "323": "Nachalat Binyamin",
+   "493": "Shuk HaCarmel",
+   "245": "Herzliya Marina"
+  }
+ },
+ {
+  "topic": "Kosher meat restaurants & steak",
+  "questions": {
+   "322": "",
+   "275": "cool vibe",
+   "311": "grilled meat",
+   "469": "steak",
+   "330": "company lunch"
+  }
+ },
+ {
+  "topic": "Burgers, shawarma, falafel & pizza",
+  "questions": {
+   "256": "falafel",
+   "325": "shawarma",
+   "238": "shawarma",
+   "284": "by the kilo",
+   "239": "burgers",
+   "246": "fish & chips",
+   "252": "fish & chips",
+   "253": "wings",
+   "248": "crepes",
+   "310": "pizza & chips",
+   "257": "gluten-free pizza"
+  }
+ },
+ {
+  "topic": "Sushi",
+  "questions": {
+   "274": "",
+   "290": "all-you-can-eat"
+  }
+ },
+ {
+  "topic": "Breakfast & brunch",
+  "questions": {
+   "302": "",
+   "281": "",
+   "319": "",
+   "259": "Neve Tzedek",
+   "458": "Florentin",
+   "298": "by the beach"
+  }
+ },
+ {
+  "topic": "Cafes",
+  "questions": {
+   "235": "open now",
+   "291": "near a shelter",
+   "294": "near a shelter",
+   "315": "mehadrin",
+   "318": "Namal port",
+   "300": "Passover",
+   "492": "Dizengoff",
+   "271": "pumpkin spice latte",
+   "264": "smoothies"
+  }
+ },
+ {
+  "topic": "Bars & nightlife",
+  "questions": {
+   "266": "kosher",
+   "276": "wine bar",
+   "301": "Passover",
+   "232": "happy hour",
+   "267": "happy hour",
+   "243": "sports bar",
+   "313": "sports bar",
+   "258": "Friday drinks",
+   "251": "Mizrachi music",
+   "242": "jazz"
+  }
+ },
+ {
+  "topic": "Party venues & private rooms",
+  "questions": {
+   "316": "birthday",
+   "244": "bachelorette",
+   "314": "private rooms",
+   "332": "private rooms",
+   "376": "small party"
+  }
+ },
+ {
+  "topic": "Caterers, chefs & Shabbat food",
+  "questions": {
+   "497": "",
+   "236": "Shabbat food",
+   "324": "jachnun",
+   "260": "dairy",
+   "279": "high-end meat",
+   "333": "Jerusalem",
+   "309": "private chef",
+   "272": "sushi chef"
+  }
+ },
+ {
+  "topic": "Bakeries & cakes",
+  "questions": {
+   "250": "custom cakes",
+   "326": "custom cakes",
+   "306": "photo cakes",
+   "273": "sufganiyot",
+   "268": "unfilled doughnuts",
+   "269": "rugelach",
+   "308": "pareve desserts",
+   "321": "tiramisu",
+   "295": "bagels",
+   "304": "gluten-free",
+   "327": "gluten-free & vegan"
+  }
+ },
+ {
+  "topic": "Ice cream",
+  "questions": {
+   "270": "",
+   "449": "mint chocolate chip",
+   "329": "pareve",
+   "470": "Ra'anana"
+  }
+ },
+ {
+  "topic": "Butchers, fish & deli",
+  "questions": {
+   "494": "",
+   "240": "",
+   "249": "",
+   "262": "near Azrieli",
+   "293": "open late",
+   "498": "mehadrin",
+   "495": "whole turkey",
+   "496": "deli meats",
+   "331": "beef jerky",
+   "254": "sushi-grade fish",
+   "288": "sushi-grade fish"
+  }
+ },
+ {
+  "topic": "Coffee, tea & drinks",
+  "questions": {
+   "471": "coffee beans",
+   "491": "cold brew",
+   "36": "cold brew",
+   "31": "matcha",
+   "46": "matcha",
+   "18": "whiskey",
+   "292": "Diet Coke",
+   "303": "sparkling water"
+  }
+ },
+ {
+  "topic": "Hard-to-find groceries",
+  "questions": {
+   "283": "vegetable delivery",
+   "241": "avocados",
+   "285": "pumpkin puree",
+   "499": "cranberry sauce",
+   "231": "Duncan Hines icing",
+   "490": "black cocoa",
+   "233": "gluten-free biscotti",
+   "255": "imitation crab",
+   "277": "nutritional yeast",
+   "287": "dumpling wrappers",
+   "296": "gluten-free matzah",
+   "299": "shmura matzah",
+   "297": "non-kitniyot"
+  }
+ },
+ {
+  "topic": "Wineries & fun days out",
+  "questions": {
+   "247": "",
+   "234": "kosher",
+   "328": "by public transit",
+   "387": "yom kef"
+  }
+ },
+ {
+  "topic": "Restaurants",
+  "questions": {
+   "305": "fish",
+   "282": "Caesar salad",
+   "263": "vegan",
+   "317": "Jerusalem",
+   "320": "Zichron Ya'akov"
+  }
+ },
+ {
+  "topic": "Taxis & private drivers",
+  "questions": {
+   "360": "",
+   "355": "airport",
+   "339": "airport, last minute",
+   "345": "airport",
+   "352": "van to airport",
+   "354": "executive airport pickup",
+   "461": "airport to Jerusalem",
+   "361": "to Jerusalem",
+   "351": "Netanya to Jerusalem",
+   "343": "XL taxi",
+   "500": "apps besides Gett",
+   "347": "Judea & Samaria"
+  }
+ },
+ {
+  "topic": "Buses & shuttles",
+  "questions": {
+   "460": "bus rental",
+   "337": "wedding guests",
+   "338": "minibus",
+   "359": "hasaot"
+  }
+ },
+ {
+  "topic": "Car rental",
+  "questions": {
+   "334": "cheap",
+   "349": "weekend",
+   "356": "weekend",
+   "342": "hourly apps"
+  }
+ },
+ {
+  "topic": "Car repair, tests & roadside help",
+  "questions": {
+   "340": "garage",
+   "357": "annual test",
+   "335": "roadside assistance",
+   "348": "scooter license plate",
+   "358": "EV charging"
+  }
+ },
+ {
+  "topic": "Driving schools",
+  "questions": {
+   "501": "",
+   "344": "English-speaking",
+   "336": "license conversion"
+  }
+ },
+ {
+  "topic": "Bike shops & rentals",
+  "questions": {
+   "353": "",
+   "59": "parts & accessories",
+   "350": "hourly rental"
+  }
+ },
+ {
+  "topic": "DJs",
+  "questions": {
+   "371": "wedding",
+   "362": "party"
+  }
+ },
+ {
+  "topic": "Donating clothes, books & blood",
+  "questions": {
+   "364": "clothes",
+   "394": "clothes & sheets",
+   "380": "furniture",
+   "472": "books",
+   "409": "blood"
+  }
+ },
+ {
+  "topic": "Dish mikveh (keilim)",
+  "questions": {
+   "381": "near the shuk",
+   "366": "near Dizengoff Center",
+   "506": "near Chabad on the Coast"
+  }
+ },
+ {
+  "topic": "Tour guides",
+  "questions": {
+   "367": "Jerusalem",
+   "374": "southern kibbutzim & Nova",
+   "378": "kosher shuk tour",
+   "389": "kosher shuk tour"
+  }
+ },
+ {
+  "topic": "Hotels & spas",
+  "questions": {
+   "391": "boutique",
+   "382": "with shelters",
+   "368": "spa"
+  }
+ },
+ {
+  "topic": "Travel agents & drivers abroad",
+  "questions": {
+   "383": "",
+   "507": "Israel hotels",
+   "341": "driver in Sri Lanka"
+  }
+ },
+ {
+  "topic": "Pets: vets, groomers & supplies",
+  "questions": {
+   "392": "vet",
+   "379": "English-speaking vet",
+   "372": "groomer",
+   "393": "daycare & trainers",
+   "508": "flying a dog abroad",
+   "20": "dog food",
+   "377": "injured bat"
+  }
+ },
+ {
+  "topic": "Storage units",
+  "questions": {
+   "386": "",
+   "384": "24/7"
+  }
+ },
+ {
+  "topic": "Synagogues, rabbis & sofrim",
+  "questions": {
+   "395": "Yom Kippur",
+   "369": "beach Friday night",
+   "390": "sponsoring a kiddush",
+   "370": "French & English rabbi",
+   "373": "checking mezuzot & tefillin"
+  }
+ },
+ {
+  "topic": "Rocket alert apps",
+  "questions": {
+   "363": ""
+  }
+ },
+ {
+  "topic": "Gun storage & shooting ranges",
+  "questions": {
+   "365": ""
+  }
+ },
+ {
+  "topic": "Piano practice rooms",
+  "questions": {
+   "375": ""
+  }
+ },
+ {
+  "topic": "Ulpan, Hebrew & tutors",
+  "questions": {
+   "401": "ulpan",
+   "403": "ulpan",
+   "402": "Hebrew tutor",
+   "400": "English tutor",
+   "405": "children's tutor"
+  }
+ },
+ {
+  "topic": "Classes & workshops",
+  "questions": {
+   "398": "pottery",
+   "397": "cooking class",
+   "399": "culinary school",
+   "459": "adult swimming",
+   "404": "Torah class"
+  }
+ },
+ {
+  "topic": "Dentists",
+  "questions": {
+   "407": "",
+   "447": "private",
+   "502": "quick appointment",
+   "468": "teeth cleaning",
+   "417": "hygienist"
+  }
+ },
+ {
+  "topic": "Family doctors",
+  "questions": {
+   "416": "English-speaking, Maccabi",
+   "504": "Maccabi",
+   "422": "English-speaking",
+   "424": "female, Maccabi",
+   "503": "private, same day"
+  }
+ },
+ {
+  "topic": "Specialist doctors",
+  "questions": {
+   "406": "ENT",
+   "418": "dermatologist",
+   "440": "neurologist"
+  }
+ },
+ {
+  "topic": "Urgent care",
+  "questions": {
+   "412": "Maccabi",
+   "445": "for visitors"
+  }
+ },
+ {
+  "topic": "Vaccines & shots",
+  "questions": {
+   "505": "travel",
+   "430": "travel, Maccabi",
+   "427": "flu shot",
+   "432": "rabies, Clalit"
+  }
+ },
+ {
+  "topic": "Eye exams, glasses & contacts",
+  "questions": {
+   "414": "eye doctor",
+   "436": "optometrist",
+   "441": "eyeglass prescription",
+   "443": "vision test",
+   "415": "driver's license eye exam",
+   "40": "contact lenses",
+   "57": "contact lenses"
+  }
+ },
+ {
+  "topic": "Physiotherapists & chiropractors",
+  "questions": {
+   "429": "",
+   "413": "back pain",
+   "420": "chiropractor"
+  }
+ },
+ {
+  "topic": "Massage & acupuncture",
+  "questions": {
+   "433": "",
+   "438": "",
+   "439": "Thai",
+   "442": "lymphatic drainage",
+   "431": "scalp",
+   "426": "cupping",
+   "425": "acupuncture"
+  }
+ },
+ {
+  "topic": "Gyms, trainers & fitness classes",
+  "questions": {
+   "428": "premium",
+   "421": "sauna & pool",
+   "448": "day passes",
+   "437": "strength classes",
+   "408": "Pilates in English",
+   "410": "CrossFit",
+   "419": "HIIT",
+   "423": "boxing",
+   "446": "personal trainer",
+   "411": "ice bath"
+  }
+ },
+ {
+  "topic": "Sports clubs & courts",
+  "questions": {
+   "435": "running",
+   "434": "padel",
+   "444": "ice hockey"
+  }
+ }
+]
