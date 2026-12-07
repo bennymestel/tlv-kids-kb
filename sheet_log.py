@@ -1,8 +1,9 @@
 """Log searches, ratings and feedback to a Google Sheet in the background.
 
-Needs st.secrets["gcp_service_account"] and st.secrets["sheet_id"]; without
-them (e.g. running locally with no secrets.toml) logging is silently skipped.
+Needs st.secrets["gcp_service_account"] and st.secrets["sheet_id"]. Nothing is logged
+when the app runs locally, or for a visitor who opened the site with ?nolog.
 """
+import hashlib
 import sys
 import threading
 from datetime import datetime, timezone
@@ -27,10 +28,26 @@ def _now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+def _skip() -> bool:
+    if "nolog" in st.query_params:
+        st.session_state.nolog = True
+    host = (st.context.headers.get("Host") or "").split(":")[0]
+    return st.session_state.get("nolog", False) or host in ("", "localhost", "127.0.0.1")
+
+
+def _visitor() -> str:
+    """A short hash of the visitor's IP: tells visitors apart without storing the IP."""
+    ip = (st.context.headers.get("X-Forwarded-For") or "").split(",")[0].strip() or st.context.ip_address
+    if not ip:
+        return ""
+    return hashlib.sha256((st.secrets["sheet_id"] + ip).encode()).hexdigest()[:8]
+
+
 def _append(tab: str, row: list):
     sheet = _sheet()
-    if sheet is None:
+    if sheet is None or _skip():
         return
+    row = [*row, _visitor()]
 
     def work():
         try:
