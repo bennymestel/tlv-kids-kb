@@ -5,7 +5,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from search import load, search
+from search import load, search, trigrams
 from sheet_log import log_feedback, log_rating, log_search
 
 st.set_page_config(page_title="TLV Kids KB", page_icon="assets/icon.jpg")
@@ -27,14 +27,29 @@ def get_topics():
     return json.loads(path.read_text()) if path.exists() else []
 
 
-def as_topics(results):
-    """Show each question's topic in its place, once."""
-    shown = []
+def names_topic(query, topic):
+    words = [set(trigrams(w)) for w in topic["question"].split()]
+    return any(
+        len(q & w) >= 0.6 * len(q)
+        for q in (set(trigrams(w)) for w in query.split() if len(w) >= 3) for w in words
+    )
+
+
+def as_topics(results, query):
+    """Show each question's topic in its place, once, noting which of its questions matched,
+    unless the query names the topic itself."""
+    shown = {}
     for qa in results:
-        qa = topic_of.get(qa["question"], qa)
-        if qa not in shown:
-            shown.append(qa)
-    return shown
+        topic = topic_of.get(qa["question"])
+        if topic is None:
+            shown.setdefault(qa["question"], qa)
+        else:
+            entry = shown.setdefault(topic["question"], {**topic, "matched": set()})
+            entry["matched"].add(topic["asked"].index(qa["question"]))
+    for entry in shown.values():
+        if entry.get("matched") and names_topic(query, entry):
+            entry["matched"] = None
+    return list(shown.values())
 
 
 # Only Gotcha profile URLs are shown, so a bad "link" value can't inject markdown.
@@ -105,36 +120,48 @@ def phone_links(phone):
     return links
 
 
+def show_answer(a):
+    parts = []
+    if a.get("name"):
+        # Isolate the name so a Hebrew name doesn't flip the whole line right-to-left.
+        # Marks inside the bold, or names ending in ")" or "!" show literal **.
+        parts.append(f"**\u2066{a['name']}\u2069**")
+    if a.get("phone"):
+        parts.append(phone_links(a["phone"]))
+    if link := profile_link(a):
+        parts.append(f"🔗 [Gotcha profile]({link})")
+    if parts:
+        st.markdown(" · ".join(parts))
+    meta = []
+    if a.get("count", 1) > 1:
+        meta.append(f"👍 recommended {a['count']}×")
+    if a.get("tags"):
+        meta.append("for " + ", ".join(a["tags"]))
+    if a.get("date"):
+        meta.append(f"last mentioned {a['date']}")
+    if meta:
+        st.caption(" · ".join(meta))
+    notes = [note({**a, "text": text}) for text in a.get("notes") or [a["text"]]]
+    for text in list(dict.fromkeys(filter(None, notes)))[:2]:
+        st.markdown(f"- {text}")
+
+
 def show_qa(qa):
     st.markdown(f"### {qa['question']}")
     color = CATEGORY_STYLE.get(qa["category"], ("", "gray"))[1]
     st.markdown(f":{color}-badge[{category_label(qa['category'])}]")
     if len(qa.get("asked", [])) > 1:
         st.caption(f"Everyone recommended across {len(qa['asked'])} questions asked in the group")
-    for a in sorted(qa["answers"], key=lambda a: -a.get("count", 1)):
-        parts = []
-        if a.get("name"):
-            # Isolate the name so a Hebrew name doesn't flip the whole line right-to-left.
-            # Marks inside the bold, or names ending in ")" or "!" show literal **.
-            parts.append(f"**\u2066{a['name']}\u2069**")
-        if a.get("phone"):
-            parts.append(phone_links(a["phone"]))
-        if link := profile_link(a):
-            parts.append(f"🔗 [Gotcha profile]({link})")
-        if parts:
-            st.markdown(" · ".join(parts))
-        meta = []
-        if a.get("count", 1) > 1:
-            meta.append(f"👍 recommended {a['count']}×")
-        if a.get("tags"):
-            meta.append("for " + ", ".join(a["tags"]))
-        if a.get("date"):
-            meta.append(f"last mentioned {a['date']}")
-        if meta:
-            st.caption(" · ".join(meta))
-        notes = [note({**a, "text": text}) for text in a.get("notes") or [a["text"]]]
-        for text in list(dict.fromkeys(filter(None, notes)))[:2]:
-            st.markdown(f"- {text}")
+    answers = sorted(qa["answers"], key=lambda a: -a.get("count", 1))
+    matched = qa.get("matched")
+    best = [a for a in answers if matched & set(a["asked_in"])] if matched else answers
+    for a in best:
+        show_answer(a)
+    rest = [a for a in answers if a not in best]
+    if rest:
+        with st.expander(f"More in {qa['question']} ({len(rest)})"):
+            for a in rest:
+                show_answer(a)
     st.divider()
 
 
@@ -175,7 +202,7 @@ def count(n):
 
 if query.strip():
     # Search always covers every category.
-    results = as_topics(search(index, qas, query, None))
+    results = as_topics(search(index, qas, query, None), query)
     stripped = query.strip()
     if st.session_state.get("last_logged") != stripped:
         log_search(stripped, results)

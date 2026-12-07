@@ -59,14 +59,14 @@ def people(qas):
 
 
 def build_topic(topic, qas, person, known):
-    items = [(a, tag) for number, tag in topic["questions"].items()
+    items = [(a, tag, i) for i, (number, tag) in enumerate(topic["questions"].items())
              for a in qas[int(number)]["answers"]]
     groups = {}
-    for a, tag in items:
-        groups.setdefault(person[id(a)], []).append((a, tag))
+    for a, tag, i in items:
+        groups.setdefault(person[id(a)], []).append((a, tag, i))
     merged = []
     for root, members in groups.items():
-        answers = [a for a, _ in members]
+        answers = [a for a, _, _ in members]
         info = known[root]
         merged.append({
             "name": info.get("name"),
@@ -74,7 +74,8 @@ def build_topic(topic, qas, person, known):
             "link": info.get("link"),
             "count": sum(a.get("count", 1) for a in answers),
             "date": max(a["date"] for a in answers),
-            "tags": list(dict.fromkeys(t for _, t in members if t)),
+            "tags": list(dict.fromkeys(t for _, t, _ in members if t)),
+            "asked_in": sorted({i for _, _, i in members}),
             "notes": list(dict.fromkeys(a["text"] for a in answers)),
         })
     merged.sort(key=lambda m: (m["count"], m["date"]), reverse=True)
