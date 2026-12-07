@@ -20,12 +20,23 @@ def get_data():
     return load()
 
 
+# Only Gotcha profile URLs are shown, so a bad "link" value can't inject markdown.
+PROFILE_LINK = re.compile(r"https://gotchaconnectapp\.com/worker/\d{1,9}")
+
+
+def profile_link(a):
+    link = a.get("link")
+    return link if isinstance(link, str) and PROFILE_LINK.fullmatch(link) else None
+
+
 def note(a):
-    """The answer text minus the name, phone and contact card already shown in bold.
+    """The answer text minus the name, phone, contact card and profile link shown above it.
 
     'Manny (+972 52-702-9498) - he's great!' -> "he's great!"; '' if nothing is left.
     """
     text = re.sub(r"\[CONTACT:[^\]]*\]", "", a["text"]).strip()
+    if link := profile_link(a):
+        text = re.sub(re.escape(link) + r"(?!\d)/?", "", text).strip()
     # Only strip them from the start, and only when followed by a separator or a number:
     # in "Noa Burg is in Yafo" or "pizza at Brooklyn on dizengoff" the name is part of the sentence.
     if a.get("name"):
@@ -84,9 +95,12 @@ def show_qa(qa):
         parts = []
         if a.get("name"):
             # Isolate the name so a Hebrew name doesn't flip the whole line right-to-left.
-            parts.append(f"\u2066**{a['name']}**\u2069")
+            # Marks inside the bold, or names ending in ")" or "!" show literal **.
+            parts.append(f"**\u2066{a['name']}\u2069**")
         if a.get("phone"):
             parts.append(phone_links(a["phone"]))
+        if link := profile_link(a):
+            parts.append(f"🔗 [Gotcha profile]({link})")
         if parts:
             st.markdown(" · ".join(parts))
         meta = []
