@@ -36,7 +36,8 @@ def note(a):
     """
     text = re.sub(r"\[CONTACT:[^\]]*\]", "", a["text"]).strip()
     if link := profile_link(a):
-        text = re.sub(re.escape(link) + r"(?!\d)/?", "", text).strip()
+        text = re.sub(re.escape(link) + r"(?!\d)/?(?:\?[^\s)]*)?", "", text).replace("()", "")
+        text = re.sub(r"^Check out .*? on Gotcha[!:]?\s*(?:About:)?", "", text).strip()
     # Only strip them from the start, and only when followed by a separator or a number:
     # in "Noa Burg is in Yafo" or "pizza at Brooklyn on dizengoff" the name is part of the sentence.
     if a.get("name"):
