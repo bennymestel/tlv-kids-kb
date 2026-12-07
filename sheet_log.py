@@ -3,7 +3,6 @@
 Needs st.secrets["gcp_service_account"] and st.secrets["sheet_id"]. Nothing is logged
 when the app runs locally, or for a visitor who opened the site with ?nolog.
 """
-import hashlib
 import sys
 import threading
 from datetime import datetime, timezone
@@ -35,19 +34,15 @@ def _skip() -> bool:
     return st.session_state.get("nolog", False) or host in ("", "localhost", "127.0.0.1")
 
 
-def _visitor() -> str:
-    """A short hash of the visitor's IP: tells visitors apart without storing the IP."""
-    ip = (st.context.headers.get("X-Forwarded-For") or "").split(",")[0].strip() or st.context.ip_address
-    if not ip:
-        return ""
-    return hashlib.sha256((st.secrets["sheet_id"] + ip).encode()).hexdigest()[:8]
+def _ip() -> str:
+    return (st.context.headers.get("X-Forwarded-For") or "").split(",")[0].strip() or st.context.ip_address or ""
 
 
 def _append(tab: str, row: list):
     sheet = _sheet()
     if sheet is None or _skip():
         return
-    row = [*row, _visitor()]
+    row = [*row, _ip()]
 
     def work():
         try:
